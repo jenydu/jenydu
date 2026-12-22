@@ -7,4 +7,10 @@
   </a>
 </p>
 <!-- skill-icons i=git,pytorch,spark,databricks,jupyter,aws,stackoverflow,huggingface,wandb,overleaf,latex,py,r,vscode,snowflake,bash,github,yaml perline=9 -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="assets/skills-light.svg">
+    <img src="assets/skills-dark.svg" alt="skill icons" title="skill icons">
+  </picture>
+</p>
 <!-- /skill-icons -->
