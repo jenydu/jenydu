@@ -1,0 +1,31 @@
+name: Update skill icons
+
+on:
+  push:
+    branches: [main]
+    paths: [README.md]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: jenydu/skill-icons
+          path: .skill-icons
+      - name: Regenerate icon block from marker
+        run: python3 .skill-icons/scripts/snippet.py --readme README.md
+      - name: Commit if changed
+        run: |
+          if [ -n "$(git status --porcelain README.md assets)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md assets
+            git commit -m "chore: update skill icons"
+            git push
+          fi
